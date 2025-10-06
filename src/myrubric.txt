@@ -1,0 +1,115 @@
+import { useAppDispatch, useAppSelector } from '@/hooks';
+import { setmyRubrics } from '@/store';
+import { useMyRubricsDataQuery } from '@/store/api/myRubrics';
+import { setGroup, setOption, setQuestion } from '@/store/slices/myRubricsSlice';
+import { Group, myRubrics as MyRubricsType, Option, Question } from '@/types';
+import { useEffect } from 'react';
+
+const MyRubricsPage: React.FC = () => {
+  const dispatch = useAppDispatch();
+
+  const { myRubricsList, selectedGroup, selectedQuestion, selectedOption } = useAppSelector(
+    (state: any) => state.myRubrics
+  );
+
+  const { data: myRubrics, isLoading, error } = useMyRubricsDataQuery();
+
+  useEffect(() => {
+    if (myRubrics) {
+      dispatch(setmyRubrics(myRubrics.groups||myRubrics));
+    }
+  }, [myRubrics, dispatch]);
+
+  console.log('myRubrics from API:', myRubrics);
+console.log('myRubricsList from Redux:', myRubricsList);
+
+  const handleGroupChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+   const groupId = Number(e.target.value);
+     console.log('Selected Group Title:', groupId);
+    const selectedGroup  = myRubricsList?.find((group:Group) => group.id === groupId) || null;  
+    dispatch(setGroup(selectedGroup));
+  };
+
+  const handleQuestionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const questionText = e.target.value;
+    const question =
+      selectedGroup?.questions.find((q: Question) => q.text === questionText) || null;
+    dispatch(setQuestion(question));
+  };
+
+  const handleOptionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const optionTitle = e.target.value;
+    const option =
+      selectedQuestion?.options.find((opt: Option) => opt.title === optionTitle) || null;
+  if (option) {
+  console.log(option.title);
+}
+    dispatch(setOption(option));
+  };
+
+
+  const getQuestionsForGroup = (): Question[] => {
+    return selectedGroup ? selectedGroup.questions : [];
+  };
+  const getOptionsForQuestion = (): Option[] => {
+    return selectedQuestion ? selectedQuestion.options : [];
+  };
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error: {JSON.stringify(error)}</div>;
+  if (!myRubricsList) return <div>No data available</div>;
+  return (
+    <div>
+      <h2>Rubrics Form</h2>
+
+      <div>
+        <label>Select Group (Group Title):</label>
+        <select value={selectedGroup?.id || ''} 
+        onChange={handleGroupChange}
+        >
+          <option value="">-- Select Group --</option>
+          {myRubricsList.map((group:Group) => (
+            <option key={group.id} value={group.id}>
+              {group.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {selectedGroup && (
+        <div>
+          <label>Select Question:</label>
+          <select value={selectedQuestion?.text || ''} onChange={handleQuestionChange}>
+            <option value="">-- Select Question --</option>
+            {getQuestionsForGroup().map((question, index) => (
+              <option key={index} value={question.text}>
+                {question.text}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      {selectedQuestion && (
+        <div>
+          <label>Select Option:</label>
+          <select value={selectedOption?.title || ''} onChange={handleOptionChange}>
+            <option value="">-- Select Option --</option>
+            {getOptionsForQuestion().map((option, index) => (
+              <option key={index} value={option.title}>
+                {option.title}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      <div>
+        <h3>Selected Choices:</h3>
+        <p>Group: {selectedGroup?.title || 'None'}</p>
+        <p>Question: {selectedQuestion?.text || 'None'}</p>
+        <p>Option: {selectedOption?.title || 'None'}</p>
+      </div>
+    </div>
+  );
+};
+
+export default MyRubricsPage;
