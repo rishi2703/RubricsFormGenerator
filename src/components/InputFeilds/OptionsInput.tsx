@@ -1,6 +1,7 @@
 import { useAppDispatch } from '@/hooks';
 import { AppDispatch, setCreateOptions } from '@/store';
 import { useEditOptionMutation, useOptionNameMutation } from '@/store/api/optionsApi';
+
 import { Optionsinputprop } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Label } from '@radix-ui/react-dropdown-menu';
@@ -8,6 +9,7 @@ import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import z from 'zod';
+import { Button } from '../ui/button';
 
 const optionsSchema = z.object({
   title: z.string().min(3, 'Please enter a valid title'),
@@ -18,14 +20,13 @@ type optionsInputData = z.infer<typeof optionsSchema>;
 const OptionsInput = ({ closeModal, quesId, editData, refetch }: Optionsinputprop) => {
   const [optionsMutation] = useOptionNameMutation();
   const [editOptionMutation] = useEditOptionMutation();
-    const [serverError, setServerError] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
   const dispatch: AppDispatch = useAppDispatch();
- const {
+  const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-    
   } = useForm<optionsInputData>({
     resolver: zodResolver(optionsSchema),
     defaultValues: {
@@ -35,7 +36,7 @@ const OptionsInput = ({ closeModal, quesId, editData, refetch }: Optionsinputpro
 
   const onSubmit = async (optionData: optionsInputData) => {
     try {
-       setServerError(null);
+      setServerError(null);
       let result;
       if (editData) {
         result = await editOptionMutation({
@@ -55,17 +56,17 @@ const OptionsInput = ({ closeModal, quesId, editData, refetch }: Optionsinputpro
       }
       refetch();
       closeModal?.();
-    } catch (error:any) {
+    } catch (error: any) {
       console.log(error);
-   let message = 'Something went wrong';
-  
-  if (error?.data?.message) {
-    message = error.data.message;
-  } else if (error?.error) {
-    message = error.error;
-  } else if (typeof error === 'string') {
-    message = error;
-  }
+      let message = 'Something went wrong';
+
+      if (error?.data?.message) {
+        message = error.data.message;
+      } else if (error?.error) {
+        message = error.error;
+      } else if (typeof error === 'string') {
+        message = error;
+      }
 
       setServerError(message);
     }
@@ -79,26 +80,26 @@ const OptionsInput = ({ closeModal, quesId, editData, refetch }: Optionsinputpro
   }, [editData, reset]);
 
   return (
-    <div>
+    <>
       <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40">
         <div className="fixed inset-0 overflow-y-auto">
           <div className="flex min-h-full  items-center justify-center p-4 text-center">
-            <div className="w-full max-w-[430px] max-h-[700px] overflow-y-auto relative transform overflow-hidden rounded-2xl align-middle shadow-xl transition-all  bg-white">
+            <div className="w-full max-w-[430px] max-h-[700px] overflow-y-auto relative transform overflow-hidden rounded-2xl align-middle shadow-xl transition-all bg-[#151517] ">
               <div>
                 <form onSubmit={handleSubmit(onSubmit)}>
-                  <div className="flex justify-between items-center p-4">
+                  <div className="flex justify-between items-center p-4 text-white">
                     <div className="text-2xl  font-semibold ml-2 ">
                       {editData ? 'Edit Option' : 'Add Option'}
                     </div>
-                    <span className="ml-8" onClick={() => closeModal?.()}>
+                    <span className="ml-8 text-white" onClick={() => closeModal?.()}>
                       <X />
                     </span>
                   </div>
 
                   <hr className="text-gray-500" />
                   <div className=" h-65 flex  flex-col  m-2  justify-center ">
-                    <div className="mx-2 flex items-center">
-                      <Label>*Enter Option Title</Label>
+                    <div className="mx-2 flex items-center text-white">
+                      <Label>Enter Option Title</Label>
                     </div>
                     <div className="flex items-center mx-2">
                       <input
@@ -111,8 +112,8 @@ const OptionsInput = ({ closeModal, quesId, editData, refetch }: Optionsinputpro
                     {errors.title && (
                       <p className="text-red-500 text-sm ml-4">{errors.title.message}</p>
                     )}
-                    <div className="mx-2  flex items-center">
-                      <Label> *Enter Option Name</Label>
+                    <div className="mx-2  flex items-center text-white">
+                      <Label> Enter Option Name</Label>
                     </div>
                     <div className=" flex items-center mx-2">
                       <input
@@ -129,20 +130,12 @@ const OptionsInput = ({ closeModal, quesId, editData, refetch }: Optionsinputpro
                     {serverError && <p className="text-red-600">{serverError}</p>}
 
                     <div className=" flex items-center justify-end m-4">
-                        <span
-                        className="border-2   rounded-lg bg-red-600 px-2 py-1 text-white mx-2"
-                        onClick={() => closeModal?.()}
-                      >
+                      <Button variant={'delete'} onClick={() => closeModal}>
                         cancel
-                      </span>
-                      <button
-                        type="submit"
-                        className="border-2   rounded-lg bg-blue-600 px-2 py-1 text-white m-2"
-                        onClick={() => closeModal}
-                      >
+                      </Button>
+                      <Button variant={'submit'} onClick={() => closeModal}>
                         submit
-                      </button>
-                
+                      </Button>
                     </div>
                   </div>
                 </form>
@@ -151,7 +144,7 @@ const OptionsInput = ({ closeModal, quesId, editData, refetch }: Optionsinputpro
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

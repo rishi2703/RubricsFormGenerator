@@ -10,7 +10,7 @@ export interface ButtonProps {
   onClick?: () => void;
 }
 
-export const Button = ({
+export const Buttons = ({
   primary = false,
   size = 'medium',
   backgroundColor,

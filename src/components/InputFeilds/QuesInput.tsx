@@ -8,6 +8,7 @@ import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import z from 'zod';
+import { Button } from '../ui/button';
 
 const questionSchema = z.object({
   text: z.string().min(3, 'Please enter a validusertitle'),
@@ -63,26 +64,24 @@ const QuesInput = ({ closeModal, groupId, editData, refetch }: Quesinputprop) =>
   }, [editData, reset]);
 
   return (
-    <div>
+    <>
       <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40">
         <div className="fixed inset-0 overflow-y-auto">
           <div className="flex min-h-full  items-center justify-center p-4 text-center">
-            <div className="w-full max-w-[430px] max-h-[700px] overflow-y-auto relative transform overflow-hidden rounded-2xl align-middle shadow-xl transition-all  bg-white">
+            <div className="w-full max-w-[430px] max-h-[700px] overflow-y-auto relative transform overflow-hidden rounded-2xl align-middle shadow-xl transition-all bg-[#151517] ">
               <div>
                 <form onSubmit={handleSubmit(onSubmit)}>
                   <div className="flex justify-between items-center p-4">
-                    <div className="text-2xl text-start font-bold ml-2  ">
+                    <div className="text-2xl text-start font-bold ml-2 text-white ">
                       {editData ? 'Edit Question' : 'Add Question'}
                     </div>
-                    <span className="ml-8" onClick={() => closeModal?.()}>
+                    <span className="ml-8 text-white" onClick={() => closeModal?.()}>
                       <X />
                     </span>
                   </div>
                   <hr className="text-gray-500" />
                   <div className=" h-45 flex  flex-col  m-2  justify-center ">
-                    {' '}
-                    <div className="mx-2  flex items-center">
-                      {' '}
+                    <div className="mx-2  flex items-center text-white">
                       <Label> *Enter Question Name</Label>
                     </div>
                     <div className=" flex items-center mx-2">
@@ -97,18 +96,18 @@ const QuesInput = ({ closeModal, groupId, editData, refetch }: Quesinputprop) =>
                       <p className="text-red-500 text-sm ml-4">{errors.text.message}</p>
                     )}
                     <div className=" flex items-center justify-start m-4">
-                      <span
-                        className="border-2   rounded-lg bg-red-600 px-2 py-1 text-white mx-2"
+                     <Button
+                      variant={'delete'}
                         onClick={() => closeModal?.()}
                       >
                         cancel
-                      </span>
-                      <button
-                        className="border-2   rounded-lg bg-blue-600 px-2 py-1 text-white m-2"
+                      </Button>
+                      <Button
+                      variant={'submit'}
                         onClick={() => closeModal}
                       >
                         submit
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </form>
@@ -117,7 +116,7 @@ const QuesInput = ({ closeModal, groupId, editData, refetch }: Quesinputprop) =>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 export default QuesInput;

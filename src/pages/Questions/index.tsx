@@ -1,8 +1,8 @@
 import QuesInput from '@/components/InputFeilds/QuesInput';
+import { Button } from '@/components/ui/button';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { useDeleteQuesMutation, useQuestionDataQuery } from '@/store/api/questionsApi';
 import { setDeleteQues, setQuesList } from '@/store/slices/questionsSlice';
-import { Button } from '@/stories/Button';
 import { editQuestionData, questionId } from '@/types';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { Plus } from 'lucide-react';
@@ -30,7 +30,7 @@ const QuestionPages = () => {
     if (data) {
       dispatch(setQuesList(data));
     }
-    refetch()
+    refetch();
   }, [data, dispatch]);
 
   const handleDelete = async ({ id, quesId }: questionId) => {
@@ -49,30 +49,29 @@ const QuestionPages = () => {
 
   return (
     <div>
-      <div className="bg-white w-full   ">
+      <div>
         <div className="flex justify-end m-4 ">
-          <div className=" h-12 text-black  border-2 rounded-lg bg-blue-500 w-[150px]  flex items-center ">
+          <div className="h-12  hover:text-black  border-2  hover:bg-[#f3fc47] w-[150px]  flex items-center justify-center bg-[#2ee827]/10 text-[#2ee827] border-none rounded-r-3xl rounded-l-3xl">
             <button
-              className=" flex text-sm  text-white"
+              className=" flex text-sm   font-bold"
               onClick={() => {
                 setEditQusetion(null);
                 setShowInput(true);
               }}
             >
               <Plus className="h-4 w-3" />
-              Add Question Titile{' '}
+              Add Question 
             </button>
           </div>
         </div>
 
-        <div>
-         <div className='text-4xl font-bold underline mb-4'>{groupTitle}</div>
+          <div className="text-4xl font-bold underline mb-4 text-white ">{groupTitle}</div>
           <div className="mt-4 px-4">
             <table className="table-auto w-full border-separate border-spacing-y-2">
               <thead>
-                <tr className="bg-gray-100">
-                  <th className="text-left px-4 py-2">S.NO</th>
-                  <th className="text-left px-4 py-2"> Question Name</th>
+                <tr className="  bg-black/60 text-white text-sm">
+                  <th className="text-left p-4">S.NO</th>
+                  <th className="text-left p-4"> Question Name</th>
                   <th colSpan={3}></th>
                 </tr>
               </thead>
@@ -87,13 +86,14 @@ const QuestionPages = () => {
                   </tr>
                 ) : quesList && quesList.length > 0 ? (
                   quesList.map((quess, index) => (
-                    <tr key={quess.id} className="bg-white shadow-sm rounded">
+                    <tr key={quess.id} className=" bg-[#0d0a0d] shadow-sm rounded font-semibold text-white text-xs">
                       <td className="px-4 py-2">{index + 1}</td>
                       <td className="px-4 py-2">{quess.text}</td>
-                      <td>
-                        <Button
-                          label={'Delete'}
-                          backgroundColor={'red'}
+                  
+                   <div className='flex gap-8 justify-center p-1'>
+                     <div>
+                          <Button
+                          variant={'delete'}
                           onClick={() =>
                             quess.id !== undefined &&
                             handleDelete({
@@ -101,12 +101,12 @@ const QuestionPages = () => {
                               quesId: Number(quess.id),
                             })
                           }
-                        ></Button>
-                      </td>
-                      <td>
-                        <Button
-                          label={'Edit'}
-                          backgroundColor={'yellow'}
+                        >Delete</Button>
+                    </div>
+                    
+                      <div>
+                          <Button
+                          variant={'edit'}
                           onClick={() => {
                             setEditQusetion({
                               id: quess.groupId,
@@ -115,15 +115,24 @@ const QuestionPages = () => {
                             });
                             setShowInput(true);
                           }}
-                        ></Button>
-                      </td>
-                      <td>
-                        <Button
-                          label={'View'}
-                          backgroundColor={'green'}
-                          onClick={() => navigate(`/options/${quess.id}`,{ state: { text: quess.text }})}                         
-                        ></Button>
-                      </td>
+                        >
+                          Edit
+                        </Button>
+                      </div>
+                     
+                    <div>
+                          <Button
+                          variant={'submit'}
+                          onClick={() =>
+                            navigate(`/options/${quess.id}`, { state: { text: quess.text } })
+                          }
+                        >
+                          {' '}
+                          View
+                        </Button>
+                    </div>
+                   </div>
+              
                     </tr>
                   ))
                 ) : (
@@ -134,7 +143,7 @@ const QuestionPages = () => {
               </tbody>
             </table>
           </div>
-        </div>
+     
       </div>
 
       <div>

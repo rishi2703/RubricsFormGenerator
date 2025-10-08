@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
@@ -14,15 +14,20 @@ const buttonVariants = cva(
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
+        ghost: 'hover:bg-[#2ee827]/30 text-[#2ee827]',
         link: 'text-primary underline-offset-4 hover:underline',
+        submit:'bg-[#2ee827]/10 text-[#2ee827]  rounded-r-3xl rounded-l-3xl  p-[4px]  m-2 hover:bg-[#2ee827]/30',
+        delete:'bg-red-100/20 text-red-600  rounded-r-3xl rounded-l-3xl  p-[4px]   m-2 hover:bg-red-100/40',
+        edit:'bg-[#eb9063] text-black  rounded-r-3xl rounded-l-3xl   w-42  m-2 hover:bg-[#eb9063]/55',
+        yellow:''
       },
       size: {
         default: 'h-10 px-4 py-2',
-        sm: 'h-9 rounded-md px-3',
-        lg: 'h-11 rounded-md px-8',
+        sm: 'h-9  px-3',
+        lg: 'h-11  px-8',
         icon: 'h-10 w-10',
       },
+  
     },
     defaultVariants: {
       variant: 'default',

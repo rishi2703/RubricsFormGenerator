@@ -35,34 +35,31 @@ const navigation: NavItem[] = [
 export function Sidebar({ isOpen, onToggle }: SidebarProps) {
   const location = useLocation();
   const user = useCurrentUser();
-  // const isAdmin = user?.role === UserRole.ADMIN;
   const isAdmin = 'abc';
-
   const filteredNavigation = navigation.filter((item) => !item.adminOnly || isAdmin);
-
   return (
     <>
-      {isOpen && <div className="fixed  z-20 bg-black/50 lg:hidden" onClick={onToggle} />}
+      {isOpen && <div className="fixed  z-20  lg:hidden" onClick={onToggle} />}
 
       <div
         className={cn(
-          'fixed  top-16 bottom-0 z-30 flex w-64 flex-col bg-card border-r transition-all duration-300',
+          'fixed  top-16 bottom-0 z-30 flex w-64 flex-col  border-r transition-all duration-300 bg-[#0d0a0d]' ,
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0 lg:w-16'
         )}
       >
         <div className="flex h-16 items-center border-b px-4">
           <div className={cn('flex items-center', isOpen ? 'w-full' : 'justify-center')}>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg  font-bold hover:bg-[#2ee827]/10 hover:text-[#2ee827] text-white">
               A v
             </div>
-            {isOpen && <span className="ml-2 text-lg font-semibold">Admin Page</span>}
+            {isOpen && <span className="ml-2 text-lg font-semibold hover:bg-[#2ee827]/10 hover:text-[#2ee827] text-white p-1 rounded-lg">Admin Page</span>}
           </div>
 
           <Button
             variant="ghost"
             size="icon"
             onClick={onToggle}
-            className={cn('hidden lg:flex h-6 w-6 ml-auto', !isOpen && 'fixed left-2 top-3 z-40')}
+            className={cn('hidden lg:flex h-6 w-6 lg:ml-auto text-white', !isOpen && 'left-4 ')}
           >
             {isOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </Button>
@@ -80,8 +77,8 @@ export function Sidebar({ isOpen, onToggle }: SidebarProps) {
                 className={cn(
                   'flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
+                    ? 'bg-[#2ee827]/10 text-[#2ee827]'
+                    : 'text-white ',
                   !isOpen && 'justify-center'
                 )}
                 title={!isOpen ? item.name : undefined}

@@ -3,22 +3,38 @@ import { setmyRubrics } from '@/store';
 import { useMyRubricsDataQuery } from '@/store/api/myRubrics';
 import { setGroup, setOption, setQuestion } from '@/store/slices/myRubricsSlice';
 import { Group, Option, Question } from '@/types';
-import { ChevronDown, ChevronUp, UploadIcon } from 'lucide-react';
+import { ChevronDown, ChevronUp,  } from 'lucide-react';
+import { PenLine } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import z from 'zod';
 
 const MyRubricsPage: React.FC = () => {
   const dispatch = useAppDispatch();
-
-  const { myRubricsList,  selectedOption } = useAppSelector(
-    (state: any) => state.myRubrics
-  );
+  const navigate = useNavigate();
+  const { myRubricsList, selectedOption } = useAppSelector((state: any) => state.myRubrics);
 
   const { data: myRubrics, isLoading, error } = useMyRubricsDataQuery();
 
   const [showGroups, setShowGroups] = useState(false);
   const [expandedGroupId, setExpandedGroupId] = useState<number | null>(null);
   const [expandedQuestionText, setExpandedQuestionText] = useState<string | null>(null);
+ const groupSchema = z.object({
+    title: z.string().min(3, 'Please enter  valid Group title at least 3 Character'),
+  });
+  
+  type groupInputData = z.infer<typeof groupSchema>;
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<groupInputData>({
+   
+
+  });
 
   useEffect(() => {
     if (myRubrics) {
@@ -53,6 +69,17 @@ const MyRubricsPage: React.FC = () => {
     dispatch(setOption(option));
   };
 
+  const handleEditGroupClick = (group: Group) => {
+    navigate('/groups', {
+      state: {
+        editGroupData: {
+          id: group.id,
+          title: group.title,
+        },
+      },
+    });
+  };
+
   const getBackgroundColor = (score: number) => {
     switch (score) {
       case 1:
@@ -75,8 +102,9 @@ const MyRubricsPage: React.FC = () => {
   if (!myRubricsList) return <div>No data available</div>;
 
   return (
-    <div className='lg:mx-[70px]'>
-      <div className=" border-2  font-bold p-4  bg-blue-400 rounded-md text-white">
+    <div className="lg:mx-[70px]">
+     
+      <div className=" border-2  font-bold p-4  bg--[#0d0a0d] rounded-md text-white">
         <div
           onClick={handleShowGroupsClick}
           style={{ cursor: 'pointer', userSelect: 'none' }}
@@ -95,10 +123,17 @@ const MyRubricsPage: React.FC = () => {
                 style={{
                   fontWeight: group.id === expandedGroupId ? 'bold' : 'normal',
                 }}
-                className=" border-2  font-bold p-4 mb-1 flex justify-between items-center  bg-blue-400 text-white rounded-md cursor-pointer"
+                className=" border-2  font-bold p-4 mb-1 flex justify-between items-center  bg-white  text-black rounded-md cursor-pointer"
               >
                 <span>{group.title}</span>
-                <span> {group.id === expandedGroupId ? <ChevronDown /> : <ChevronUp />}</span>
+               <div className='flex gap-2'> <button
+                  className="text-black bg-white px-4 rounded-md"
+                  onClick={() => handleEditGroupClick(group)}
+                >
+                  {' '}
+               <PenLine/>
+                </button>
+                <span> {group.id === expandedGroupId ? <ChevronDown /> : <ChevronUp />}</span></div>
               </div>
               {group.id === expandedGroupId && (
                 <div>

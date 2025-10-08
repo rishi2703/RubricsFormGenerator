@@ -1,9 +1,9 @@
 import OptionsInput from '@/components/InputFeilds/OptionsInput';
+import { Button } from '@/components/ui/button';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { setDeleteOption, setEditOption, setOptionsList } from '@/store';
 import { useDeleteOptionMutation, useOptionsDataQuery } from '@/store/api/optionsApi';
 
-import { Button } from '@/stories/Button';
 import { optionId, optionswithId } from '@/types';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { Plus } from 'lucide-react';
@@ -15,8 +15,8 @@ const OptionsPage = () => {
   const [deleteMutation] = useDeleteOptionMutation();
   const [editOption, setEditOption] = useState<optionswithId | null>(null);
   const { quesId } = useParams();
-    const location = useLocation();
-    const QuestionTitle = location.state?.text;
+  const location = useLocation();
+  const QuestionTitle = location.state?.text;
   const quesIdObj = quesId ? { quesId: Number(quesId) } : undefined;
   const dispatch = useAppDispatch();
   const optionsList = useAppSelector((state) => state.option.OptionsList);
@@ -43,11 +43,10 @@ const OptionsPage = () => {
   };
   return (
     <>
-      <div className="bg-white w-full   ">
         <div className="flex justify-end m-4 ">
-          <div className=" h-12 text-black  border-2 rounded-lg bg-blue-500 w-[150px]  flex items-center ">
+          <div className=" h-12  hover:text-black  border-2  hover:bg-[#f3fc47] w-[150px]  flex items-center justify-center bg-[#2ee827]/10 text-[#2ee827] border-none rounded-r-3xl rounded-l-3xl">
             <button
-              className=" flex text-sm  text-white"
+              className=" flex text-sm  font-bold  "
               onClick={() => {
                 setEditOption(null);
                 setShowInput(true);
@@ -60,17 +59,15 @@ const OptionsPage = () => {
         </div>
 
         <div>
-           <div className='text-4xl font-bold underline mb-4'>{QuestionTitle}</div>
+          <div className="text-4xl font-bold underline mb-4 text-white">{QuestionTitle}</div>
           <div className="mt-4 px-4">
             <table className="table-auto w-full border-separate border-spacing-y-2">
               <thead>
-                <tr className="bg-gray-100">
-                  <th className="text-left px-4 py-2">S.NO</th>
-                  <th className="text-left px-4 py-2"> Title </th>
-                  <th className="text-left px-4 py-2"> option </th>
-                  <th></th>
-                  <th></th>
-                  <th></th>
+                <tr className="bg-black/60 text-white text-sm p-4">
+                  <th className="text-left p-4">S.NO</th>
+                  <th className="text-left p-4"> Title </th>
+                  <th className="text-left p-4"> option </th>
+                  <th colSpan={3}></th>
                 </tr>
               </thead>
               <tbody>
@@ -86,39 +83,40 @@ const OptionsPage = () => {
                   optionsList.map((opts, index) => (
                     <tr
                       key={`${opts.questionId}-${opts.id}`}
-                      className="bg-white shadow-sm rounded"
+                      className="text-white shadow-sm rounded-xl font-semibold bg-[#0d0a0d] text-xs"
                     >
-                      <td className="px-4 py-2">{index + 1}</td>
+                      <td className="px-2 py-1">{index + 1}</td>
 
-                      <td className="px-4 py-2">{opts.title}</td>
-                      <td className="px-4 py-2">{opts.text}</td>
-                      <td>
-                        <Button
-                          label={'Delete'}
-                          backgroundColor={'red'}
-                          onClick={() =>                         
-                            handleDelete({
-                              quesId: opts.questionId,
-                              optId: opts.id,
-                            })
-                          }
-                        ></Button>
-                      </td>
-                      <td>
-                        <Button
-                          label={'Edit'}
-                          backgroundColor={'yellow'}
-                          onClick={() => {
-                            setEditOption({
-                              questionId: opts.questionId,
-                              id: opts.id,
-                              text: opts.text,
-                              title: opts.title,
-                            });
-                            setShowInput(true);
-                          }}
-                        ></Button>
-                      </td>
+                      <td className="px-2 py-1">{opts.title}</td>
+                      <td className="px-2 py-1">{opts.text}</td>
+
+                      <div className="flex gap-8 justify-center p-1">
+                        <div>
+                          <Button
+                            variant={'delete'}
+                            onClick={() =>
+                              handleDelete({
+                                quesId: opts.questionId,
+                                optId: opts.id,
+                              })
+                            }
+                          > Delete</Button>
+                        </div>
+                        <div>
+                          <Button
+                            variant={'edit'}
+                            onClick={() => {
+                              setEditOption({
+                                questionId: opts.questionId,
+                                id: opts.id,
+                                text: opts.text,
+                                title: opts.title,
+                              });
+                              setShowInput(true);
+                            }}
+                          >Edit</Button>
+                        </div>
+                      </div>
                     </tr>
                   ))
                 ) : (
@@ -130,7 +128,7 @@ const OptionsPage = () => {
             </table>
           </div>
         </div>
-      </div>
+    
 
       <div>
         {showInput && (

@@ -7,7 +7,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -55,31 +54,32 @@ export function DashboardLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
-      <header className="h-16 bg-white border-b px-4 flex items-center justify-between sticky top-0 z-40">
+    <div className="min-h-screen bg-[#151517] flex flex-col">
+      <header className="h-16 bg-[#202024] order-b px-4 flex items-center justify-between sticky top-0 z-40">
         <Button
+        variant={'ghost'}
           size="icon"
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="text-black bg-transparent hover:bg-transparent"
+          className="text-white  hover:text-[#2ee827]"
         >
           <Menu className="h-5 w-5" />
         </Button>
 
         <div className="flex items-center space-x-4">
           <Button variant="ghost" size="icon" onClick={toggleFullScreen}>
-            <Expand className="h-5 w-5 hover:text-white" />
+            <Expand className="h-5 w-5   text-white hover:text-[#2ee827]" />
             <span className="sr-only">Full Screen</span>
           </Button>
 
           <Button variant="ghost" size="icon">
-            <Bell className="h-5 w-5 hover:text-white" />
+            <Bell className="h-5 w-5 text-white hover:text-[#2ee827]" />
             <span className="sr-only">Notifications</span>
           </Button>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="relative rounded-full">
-                <User className="h-5 w-5 hover:text-white" />
+                <User className="h-5 w-5 text-white hover:text-[#2ee827]" />
                 <span className="sr-only">User menu</span>
               </Button>
             </DropdownMenuTrigger>
@@ -100,9 +100,9 @@ export function DashboardLayout() {
       </header>
 
       <div className="flex flex-1 overflow-hidden">
-        <aside className="hidden lg:block w-64 border-r bg-white">
+        <aside className="hidden lg:block w-64  bg-white">
           <Sidebar
-            isOpen={true}
+            isOpen={sidebarOpen}
             onToggle={() => {
               setSidebarOpen(!sidebarOpen);
             }}
