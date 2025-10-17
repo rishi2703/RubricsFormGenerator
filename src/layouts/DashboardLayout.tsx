@@ -54,7 +54,7 @@ export function DashboardLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#151517] flex flex-col">
+    <div className="min-h-screen bg-[#151517] flex flex-col ">
       <header className="h-16 bg-[#202024] order-b px-4 flex items-center justify-between sticky top-0 z-40">
         <Button
         variant={'ghost'}
@@ -100,7 +100,7 @@ export function DashboardLayout() {
       </header>
 
       <div className="flex flex-1 overflow-hidden">
-        <aside className="hidden lg:block w-64  bg-white">
+        <aside className="hidden lg:block w-64 bg-[#151517]">
           <Sidebar
             isOpen={sidebarOpen}
             onToggle={() => {

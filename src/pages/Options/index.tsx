@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/hooks';
 import { setDeleteOption, setEditOption, setOptionsList } from '@/store';
 import { useDeleteOptionMutation, useOptionsDataQuery } from '@/store/api/optionsApi';
 
-import { optionId, optionswithId } from '@/types';
+import { optionswithId } from '@/types';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -30,7 +30,6 @@ const OptionsPage = () => {
 
   const handleDelete = async ({ quesId, optId }: { quesId: number; optId: number }) => {
     try {
-      const questionId = quesId;
       const result = await deleteMutation({ quesId, optId }).unwrap();
       console.log(quesId, optId);
       if (result) {

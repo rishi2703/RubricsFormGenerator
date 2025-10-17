@@ -17,6 +17,10 @@ export const OptionPage = loadable(() => import('@/pages/Options'),{
 export const MyRubricPage = loadable(() => import('@/pages/Myrubric'), {
   fallback: <Loading />,
 });
+export const ReportsPage = loadable(() => import('@/pages/Reports'), {
+  fallback: <Loading />,
+});
 export const NotFoundPage = loadable(() => import('@/pages/NotFoundPage'), {
   fallback: <Loading />,
 });
+

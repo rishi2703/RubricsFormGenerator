@@ -1,18 +1,20 @@
-import { Group, myRubrics, Option, Question } from '@/types';
+import { Group, myRubrics, Option, Question, RubricEvaluationId, RubricEvaluationPayload } from '@/types';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface SurveyState {
-  myRubricsList: Group[] | null;
+  myRubricsList: Group[] | [];
   selectedGroup: Group | null;
   selectedQuestion: Question | null;
-  selectedOption: Option | null;
+  selectedOptionsByQuestion: { [questionId: string]: Option | null };
+  MyRubricEvalution:RubricEvaluationPayload[]|[]
 }
 
 const initialState: SurveyState = {
-  myRubricsList: null,
+  myRubricsList:[],
   selectedGroup: null,
   selectedQuestion: null,
-  selectedOption: null,
+  selectedOptionsByQuestion: {},
+   MyRubricEvalution:[]
 };
 
 export const myRubricsSlice = createSlice({
@@ -25,16 +27,25 @@ export const myRubricsSlice = createSlice({
     setGroup: (state, action: PayloadAction<Group | null>) => {
       state.selectedGroup = action.payload;
       state.selectedQuestion = null;
-      state.selectedOption = null;
     },
     setQuestion: (state, action: PayloadAction<Question | null>) => {
       state.selectedQuestion = action.payload;
-      state.selectedOption = null;
+
     },
-    setOption: (state, action: PayloadAction<Option | null>) => {
-      state.selectedOption = action.payload;
+    setOption: (state, action: PayloadAction<{ questionId: string; option: Option | null }>) => {
+ const { questionId, option } = action.payload;
+      state.selectedOptionsByQuestion[questionId] = option;
     },
+    setRubricEvalution:(state, action:PayloadAction<RubricEvaluationPayload[]>)=>{
+  state.MyRubricEvalution = action.payload
+    },
+       setRubricEvalutionData:(state, action:PayloadAction<RubricEvaluationPayload[]>)=>{
+  state.MyRubricEvalution = action.payload
+    },
+    setRubricEvalutionDelete:(state,action:PayloadAction<RubricEvaluationId>)=>{
+  state.MyRubricEvalution = state.MyRubricEvalution.filter((evaluation) => evaluation.id !== action.payload.id);
+    }
   },
 });
 
-export const { setmyRubrics, setGroup, setQuestion, setOption } = myRubricsSlice.actions;
+export const { setmyRubrics, setGroup, setQuestion, setOption,setRubricEvalution, setRubricEvalutionData, setRubricEvalutionDelete } = myRubricsSlice.actions;

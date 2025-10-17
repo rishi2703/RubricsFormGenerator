@@ -7,6 +7,8 @@ import { ProtectedRoute } from '@/components/common/ProtectedRoute';
 
 import { GroupPage, LoginPage, MyRubricPage, NotFoundPage, QuestionPage } from '@/routes/AppRoutes';
 import OptionsPage from './pages/Options';
+import ReportPage from './pages/Reports';
+
 
 
 export function App() {
@@ -25,6 +27,8 @@ export function App() {
             <Route path="/groups/rubrics" element={<MyRubricPage />} />
             <Route path="/questions/:groupId" element={<QuestionPage />} />
             <Route path="/options/:quesId" element={<OptionsPage />} />
+             <Route path="/Evaluation" element={<MyRubricPage />} />
+             <Route path="/groups/Reports" element={<ReportPage />} />
           </Route>
         </Route>
 

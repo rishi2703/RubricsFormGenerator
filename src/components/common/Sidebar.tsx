@@ -9,6 +9,7 @@ import {
   UserCog,
   ChevronLeft,
   ChevronRight,
+  File,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -29,7 +30,8 @@ interface NavItem {
 
 const navigation: NavItem[] = [
   { name: 'Group', href: '/groups', icon: Users },
-  { name: 'Rubrics', href: '/groups/rubrics', icon: FileText },
+  { name: 'Rubrics', href: '/groups/rubrics', icon: File },
+  { name: 'Reports', href: '/groups/Reports', icon: FileText },
 ];
 
 export function Sidebar({ isOpen, onToggle }: SidebarProps) {

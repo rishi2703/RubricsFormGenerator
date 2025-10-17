@@ -92,11 +92,13 @@ export interface Optionsinputprop {
 }
 
 export interface Option {
+  id:number;
   title: string;
   text: string;
 }
 
 export interface Question {
+    id: number;
   text: string;
   options: Option[];
 }
@@ -110,6 +112,28 @@ export interface Group {
 export interface myRubrics {
   groups: Group[];
 }
+
+export interface RubricEvaluationPayload {
+  id?:number;
+  internName: string;
+  evaluator: string;
+  department: string;
+  evaluationDate: string;
+  selectedOptions: {
+    questionId: number;
+    optionId: number;
+  }[];
+  strengths: string;
+  recommendations: string;
+  comments: string;
+  overallRecommendation: string;
+  nextReviewDate: string;
+}
+
+export interface  RubricEvaluationId{
+  id:number|undefined
+}
+
 export interface LoginRequest {
   username: string;
   password: string;
@@ -119,7 +143,6 @@ export interface LoginResponse {
   type: string;
   accessToken: string;
 }
-
 export interface RoundReportData {
   userId: number;
   userName: string;

@@ -56,8 +56,6 @@ export default function Groups() {
             </button>
           </div>
         </div>
-    
-     
         <div>
           <div className="mt-4 px-4">
             <table className="table-auto w-full border-separate border-spacing-y-2">
@@ -133,8 +131,6 @@ export default function Groups() {
             </table>
           </div>
         </div>
-    
-
       <div>
         {showInput && (
           <div>
